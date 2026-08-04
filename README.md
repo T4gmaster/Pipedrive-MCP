@@ -4,6 +4,46 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node Version](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 
+## About this repository
+
+**What this is:** the sales team at [Oska Health](https://oska-health.com) getting CRM access through plain-language Claude conversations. [`.claude/skills/`](./.claude/skills/) holds the three workflows — lookup, log, enrich — the team actually runs day to day, on top of a deployed instance of the open-source [`@iamsamuelfraga/mcp-pipedrive`](https://github.com/iamsamuelfraga/mcp-pipedrive) server (MIT License, © Samuel Fraga / Nubiia).
+
+**Attribution:** the MCP server itself is not my implementation — I evaluated it and deployed it, rather than building one from scratch. My own contribution is the deployment, [`setup.sh`](./setup.sh) so non-technical colleagues could install it themselves, and the three Skills below.
+
+**Why / timing:** deployed June 11, 2026 — about four weeks before Pipedrive's official MCP connector went live (mid-July 2026). The goal wasn't production-grade software — it was testing, quickly and cheaply, whether CRM access through Claude was viable at all, before investing further. Reusing an existing server instead of writing one is the same principle behind every AI workflow we've rolled out internally: stay lean, use what already exists, standardize before you build.
+
+**Why Skills, not private prompts:** the actual obstacle to AI adoption on a team is rarely "which tool" — it's that usage stays invisible. Everyone quietly solves the same problem their own way in their own chat, and none of it compounds. A Skill checked into a repo is what turns that from a private habit into something shared, reviewable, and reusable by anyone on the team.
+
+— Luc Becker
+
+## The skills
+
+| Skill | Trigger example | Does |
+|---|---|---|
+| [`pipedrive-lookup`](./.claude/skills/pipedrive-lookup/SKILL.md) | "was haben wir über...", "zeig mir meine Deals" | Read-only CRM queries — deals, contacts, activities, pipeline stats |
+| [`pipedrive-log`](./.claude/skills/pipedrive-log/SKILL.md) | "ich hatte gerade ein Gespräch mit...", "log this in the CRM" | Turns a free-form meeting debrief into a note, a deal update, and a follow-up activity — with a mandatory confirm-before-write step |
+| [`pipedrive-enrich`](./.claude/skills/pipedrive-enrich/SKILL.md) | "check meine Call-Liste", "Daten prüfen" | Fills gaps in contact/account data from the web before outreach |
+
+**Example — `pipedrive-log`:**
+
+```
+AE: "Hatte gerade ein gutes Gespräch mit Dr. Wagner, Praxis läuft auf 40%
+     Kapazität, wollen im September starten, ruf ihn nächste Woche wieder an."
+
+Claude: 📋 Das würde ich eintragen — korrekt?
+        Deal: Praxis Dr. Wagner
+        📝 Notiz: Kapazität 40%, Startwunsch September
+        📅 Call nächste Woche
+
+AE: "ja"
+
+Claude: ✅ Eingetragen — Notiz und Aktivität angelegt.
+```
+
+No CRM tab, no manual data entry — the debrief itself is the input.
+
+**How they were built:** not prompt-and-done. Pull together the source material a Skill needs (real debriefs, field docs) → build a first version → test against a handful of real cases → refine → test again with new cases → refine → pause deliberately for a refactor once the shape is clear → test once more → done. Iterating past the first "looks fine" draft is what turns a demo into something the team actually keeps using.
+
 > The most complete and robust Pipedrive MCP implementation for Claude
 
 A production-ready [Model Context Protocol](https://modelcontextprotocol.io) server that provides Claude with comprehensive access to the Pipedrive CRM API. This server enables seamless automation of sales workflows, deal management, contact organization, and activity tracking through natural language conversations.
