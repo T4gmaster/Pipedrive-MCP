@@ -435,7 +435,7 @@ Quick fixes:
 
 ## Contributing
 
-We welcome contributions! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+We welcome contributions! Please see [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for guidelines.
 
 ### Development Setup
 
@@ -472,7 +472,7 @@ npm run test:ui
 
 ## Security
 
-Please see [SECURITY.md](./SECURITY.md) for our security policy and how to report vulnerabilities.
+Please see [SECURITY.md](./.github/SECURITY.md) for our security policy and how to report vulnerabilities.
 
 **Important**: Never commit your API token to version control. Always use environment variables.
 
