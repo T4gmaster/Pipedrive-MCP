@@ -8,7 +8,7 @@
 
 **What this is:** the sales team at [Oska Health](https://oska-health.com) getting CRM access through plain-language Claude conversations. [`.claude/skills/`](./.claude/skills/) holds the three workflows — lookup, log, enrich — the team actually runs day to day, on top of a deployed instance of the open-source [`@iamsamuelfraga/mcp-pipedrive`](https://github.com/iamsamuelfraga/mcp-pipedrive) server (MIT License, © Samuel Fraga / Nubiia).
 
-**Attribution:** the MCP server itself is not my implementation — I evaluated it and deployed it, rather than building one from scratch. My own contribution is the deployment, [`setup.sh`](./setup.sh) so non-technical colleagues could install it themselves, and the three Skills below.
+**Attribution:** the MCP server itself is not my implementation — I evaluated it and deployed it, rather than building one from scratch. My own contribution is the deployment, [`setup.sh`](./scripts/setup.sh) so non-technical colleagues could install it themselves, and the three Skills below.
 
 **Why / timing:** deployed June 11, 2026 — about four weeks before Pipedrive's official MCP connector went live (mid-July 2026). The goal wasn't production-grade software — it was testing, quickly and cheaply, whether CRM access through Claude was viable at all, before investing further. Reusing an existing server instead of writing one is the same principle behind every AI workflow we've rolled out internally: stay lean, use what already exists, standardize before you build.
 

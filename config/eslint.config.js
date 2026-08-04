@@ -10,7 +10,7 @@ export default tseslint.config(
   {
     languageOptions: {
       parserOptions: {
-        project: true,
+        project: ['./tsconfig.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -26,8 +26,8 @@ export default tseslint.config(
   },
   {
     ignores: [
-      'dist/',
-      'node_modules/',
+      '../dist/',
+      '../node_modules/',
       '*.config.js',
       '*.config.ts',
       '**/*.test.ts',

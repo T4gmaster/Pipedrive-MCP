@@ -17,16 +17,16 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch",
-    "test": "vitest",
-    "test:coverage": "vitest --coverage",
-    "test:ui": "vitest --ui",
-    "lint": "eslint src",
-    "lint:fix": "eslint src --fix",
+    "build": "tsc -p config/tsconfig.json",
+    "dev": "tsc -p config/tsconfig.json --watch",
+    "test": "vitest --config config/vitest.config.ts",
+    "test:coverage": "vitest --coverage --config config/vitest.config.ts",
+    "test:ui": "vitest --ui --config config/vitest.config.ts",
+    "lint": "eslint --config config/eslint.config.js src",
+    "lint:fix": "eslint --config config/eslint.config.js src --fix",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc -p config/tsconfig.json --noEmit",
     "prepare": "husky",
     "clean": "rm -rf dist"
   },
@@ -84,8 +84,35 @@
   },
   "lint-staged": {
     "src/**/*.ts": [
-      "eslint --fix",
+      "eslint --config config/eslint.config.js --fix",
       "prettier --write"
+    ]
+  },
+  "prettier": {
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": true,
+    "printWidth": 100,
+    "tabWidth": 2,
+    "useTabs": false,
+    "arrowParens": "always",
+    "endOfLine": "lf"
+  },
+  "release": {
+    "branches": ["main"],
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      "@semantic-release/changelog",
+      "@semantic-release/npm",
+      [
+        "@semantic-release/git",
+        {
+          "assets": ["package.json", "CHANGELOG.md"],
+          "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+        }
+      ],
+      "@semantic-release/github"
     ]
   }
 }
